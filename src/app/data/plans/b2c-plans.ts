@@ -56,3 +56,27 @@ export function getDodoB2CProductId(planId: B2CPlanId) {
     const mode = process.env.NODE_ENV === "production" ? "live" : "test";
     return DODO_B2C_PRODUCT_IDS[mode][planId];
 }
+
+
+// COACHING CLASSES DEMO CODE
+
+interface B2CCoachingPlan {
+    id: string;
+    title: string;
+    priceInr: number;
+    type: "B2C_V1_COACHING";
+    isActive: boolean;
+}
+
+const B2C_COACHING_PLANS = {
+    "b2c-coaching-demo": { id: "b2c-coaching-demo", title: "IELTS Demo Class", priceInr: 150, type: "B2C_V1_COACHING", isActive: true, },
+    "b2c-coaching-demo-test": { id: "b2c-coaching-demo-test", title: "IELTS Demo Class Test", priceInr: 1, type: "B2C_V1_COACHING", isActive: true, },
+} as const satisfies Record<string, B2CCoachingPlan>;
+
+export type B2CCoachingPlanId = keyof typeof B2C_COACHING_PLANS;
+
+export function requireB2CCoachingPlan(id: unknown) {
+    const plan = typeof id === "string" && Object.hasOwn(B2C_COACHING_PLANS, id) ? B2C_COACHING_PLANS[id as B2CCoachingPlanId] : undefined;
+    if (!plan?.isActive) throw new Error("Invalid or inactive B2C coaching planId");
+    return plan;
+}

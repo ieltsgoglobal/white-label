@@ -5,7 +5,7 @@ import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbS
 import { CoachingClassesCalander } from "./_components/coaching-classes-calander";
 import { pageMetadata } from "@/lib/utils/seo";
 
-export const metadata = pageMetadata("IELTS Coaching Batches", "Join live IELTS coaching batches led by experienced trainers and attend a free demo class before enrolling.", "/coaching-batches");
+export const metadata = pageMetadata("IELTS Coaching Batches", "Join live IELTS coaching batches led by experienced trainers and try a ₹150 demo class before enrolling.", "/coaching-batches");
 
 export default function UsersPage() {
 
@@ -34,7 +34,7 @@ export default function UsersPage() {
                         </h1>
                         <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
                             Join interactive live classes led by experienced IELTS trainers.
-                            ask questions in real time, and experience a free demo class before joining a batch.
+                            Ask questions in real time and try a live demo class before joining a batch.
                         </p>
                     </div>
                 </div>

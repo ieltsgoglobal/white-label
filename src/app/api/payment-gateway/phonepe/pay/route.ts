@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { randomUUID } from 'crypto';
-import { B2CPlanId, computeB2CAmountPaise, requireB2CPlan } from '@/app/data/plans/b2c-plans';
+import { B2CPlanId, computeB2CAmountPaise, requireB2CCoachingPlan, requireB2CPlan } from '@/app/data/plans/b2c-plans';
 import { B2BPlanId, computeB2BAmountPaise, requireB2BPlan } from '@/app/data/plans/b2b-plans';
 import { phonePeFetch } from '@/lib/phonepe/client';
 
@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export async function POST(req: NextRequest) {
     const { planId, redirectUrl, orgId, TYPE, userId } = await req.json();
 
-    let amount: number;
+    let amount: number | undefined = undefined;
     let usersPurchased: number | undefined;
     let duration: number | undefined;
 
@@ -20,13 +20,17 @@ export async function POST(req: NextRequest) {
         usersPurchased = plan.users;
     }
     // 🔹 B2C flow
-    else if (TYPE?.includes("B2C")) {
+    if (TYPE === "B2C_V1_FIXED") {
         const plan = requireB2CPlan(planId as B2CPlanId);
         amount = computeB2CAmountPaise(plan);
         duration = plan.durationDays;
-    } else {
-        return NextResponse.json({ error: "Invalid TYPE" }, { status: 400 });
     }
+    if (TYPE === "B2C_V1_COACHING") {
+        const plan = requireB2CCoachingPlan(planId);
+        amount = Math.round(plan.priceInr * 100);
+    }
+
+    if (amount === undefined) { return NextResponse.json({ error: "Invalid TYPE" }, { status: 400 }) }
 
     const merchantOrderId = randomUUID();
 
