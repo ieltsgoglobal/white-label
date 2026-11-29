@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import { pageMetadata } from "@/lib/utils/seo";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, BookOpen } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export const metadata = pageMetadata(
     "Become a UGC Creator",
@@ -21,6 +21,8 @@ export const metadata = pageMetadata(
 )
 
 export default function UsersPage() {
+    const creatorPortalUrl = process.env.UGC_CREATOR_WEBSITE_IGG_REFERRAL_LANDING_PAGE_URL;
+
     return (
         <ContentLayout title="Users">
             <Breadcrumb>
@@ -47,14 +49,16 @@ export default function UsersPage() {
                             showcase your creativity, and help students achieve
                             their IELTS goals.
                         </p>
-                        <div className="flex flex-col sm:flex-row justify-center gap-4">
-                            <Button asChild size="lg" className="rounded-full h-12 px-8 text-base">
-                                <a href="https://ugc-igg.vercel.app" target="_blank" rel="noopener noreferrer">
-                                    Open Creator Portal
-                                    <ArrowRight className="ml-2 size-4" />
-                                </a>
-                            </Button>
-                        </div>
+                        {creatorPortalUrl && (
+                            <div className="flex flex-col sm:flex-row justify-center gap-4">
+                                <Button asChild size="lg" className="rounded-full h-12 px-8 text-base">
+                                    <a href={creatorPortalUrl} target="_blank" rel="noopener noreferrer">
+                                        Open Creator Portal
+                                        <ArrowRight className="ml-2 size-4" />
+                                    </a>
+                                </Button>
+                            </div>
+                        )}
                     </div>
                 </div>
             </PlaceholderContent>
