@@ -139,10 +139,10 @@ export function CoachingClassesCalander() {
 }
 
 function CoachingClasses_Calander_Whatsapp_popup_trigger_after_payment() {
+    const [isOpen, setIsOpen] = useState(true)
     const paymentReturn = readCoachingPaymentReturn_Params();
     if (!paymentReturn) return
 
-    const [isOpen, setIsOpen] = useState(true)
     const whatsappMessage = `Hello, I’ve paid for the IELTS demo class. Could you please share the dates and times of the upcoming demo sessions so I can choose one? My PhonePe order reference is ${paymentReturn.merchantOrderId}. Thank you.`;
 
     if (!isOpen) {
@@ -228,10 +228,9 @@ function CoachingClasses_Calander_Whatsapp_popup_trigger_after_payment() {
 }
 
 function CoachingClasses_Calander_Book_Demo_popup_trigger() {
+    const [isOpen, setIsOpen] = useState(true)
     const paymentReturn = readCoachingPaymentReturn_Params();
     if (paymentReturn) return
-
-    const [isOpen, setIsOpen] = useState(true)
 
     if (!isOpen) {
         return (
