@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { requireB2CCoachingPlan, type B2CCoachingPlanId } from "@/app/data/plans/b2c-plans";
 
 function CoachingClassesDemoPriceManagement() {
-    const plan = requireB2CCoachingPlan("b2c-coaching-demo-test" satisfies B2CCoachingPlanId);
+    const plan = requireB2CCoachingPlan("b2c-coaching-demo" satisfies B2CCoachingPlanId);
     const [pending, setPending] = useState(false);
     const [error, setError] = useState("");
 

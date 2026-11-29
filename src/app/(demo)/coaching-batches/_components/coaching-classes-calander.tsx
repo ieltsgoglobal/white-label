@@ -149,9 +149,12 @@ function CoachingClasses_Calander_Whatsapp_popup_trigger_after_payment() {
         return (
             <Button
                 onClick={() => setIsOpen(true)}
-                className="fixed bottom-4 right-4 z-50 h-12 w-12 rounded-full bg-[#25D366] p-0 shadow-[0_20px_50px_rgba(37,211,102,0.45)] transition-all duration-300 hover:scale-105 hover:shadow-[0_24px_60px_rgba(37,211,102,0.55)] sm:bottom-5 sm:right-5 sm:h-14 sm:w-14"
+                aria-label="Show demo times on WhatsApp"
+                className="fixed bottom-20 right-4 z-50 h-14 w-14 rounded-full bg-[#25D366] p-0 shadow-[0_20px_50px_rgba(37,211,102,0.45)] transition-all duration-300 hover:scale-105 hover:shadow-[0_24px_60px_rgba(37,211,102,0.55)] sm:bottom-24 sm:right-5 sm:h-14 sm:w-14"
             >
-                <WHATSAPP_ICON_SVG_CODE />
+                <span aria-hidden="true" className="[&>svg]:size-7">
+                    <WHATSAPP_ICON_SVG_CODE />
+                </span>
             </Button>
         )
     }
@@ -178,7 +181,7 @@ function CoachingClasses_Calander_Whatsapp_popup_trigger_after_payment() {
                     <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
                             <h3 className="font-semibold leading-tight">
-                                IELTS Go Global
+                                Next Step ➡️
                             </h3>
 
                             <span className="rounded-full bg-[#25D366]/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#128C4A]">
@@ -187,12 +190,9 @@ function CoachingClasses_Calander_Whatsapp_popup_trigger_after_payment() {
                         </div>
 
                         <p className="mt-1 text-sm leading-5 text-muted-foreground">
-                            Hi! Need help choosing the right IELTS batch?
+                            Choose your IELTS demo session.
                         </p>
 
-                        <p className="text-xs text-muted-foreground">
-                            Usually replies within a few minutes
-                        </p>
                     </div>
                 </div>
 
@@ -208,18 +208,19 @@ function CoachingClasses_Calander_Whatsapp_popup_trigger_after_payment() {
 
                 <Button
                     asChild
-                    className="h-11 w-full rounded-xl bg-[#25D366] px-5 font-semibold text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-[#1ebe5d] sm:w-auto sm:shrink-0"
+                    className="h-11 w-full rounded-xl bg-[#25D366] px-5 font-semibold text-white shadow-md hover:bg-[#1ebe5d] sm:w-auto sm:shrink-0 motion-safe:animate-bounce motion-safe:![animation-iteration-count:2]"
                 >
                     <Link
                         href={`https://wa.me/919555488118?text=${encodeURIComponent(whatsappMessage)}`}
                         target="_blank"
+                        rel="noopener noreferrer"
                         className="justify-center"
                     >
                         <div className="mr-2 h-4 w-4">
                             <WHATSAPP_ICON_SVG_CODE />
                         </div>
 
-                        Start Chat
+                        Get demo times
                     </Link>
                 </Button>
             </CardContent>
@@ -238,9 +239,9 @@ function CoachingClasses_Calander_Book_Demo_popup_trigger() {
                 type="button"
                 aria-label="Show demo booking"
                 onClick={() => setIsOpen(true)}
-                className="fixed bottom-4 right-4 z-50 h-12 w-12 rounded-full bg-[#5865F2] p-0 text-white shadow-[0_20px_50px_rgba(88,101,242,0.45)] transition-all duration-300 hover:scale-105 hover:bg-[#4752C4] hover:shadow-[0_24px_60px_rgba(88,101,242,0.55)] sm:bottom-5 sm:right-5 sm:h-14 sm:w-14"
+                className="fixed bottom-20 right-4 z-50 h-14 w-14 rounded-full bg-[#5865F2] p-0 text-white shadow-[0_20px_50px_rgba(88,101,242,0.45)] transition-all duration-300 hover:scale-105 hover:bg-[#4752C4] hover:shadow-[0_24px_60px_rgba(88,101,242,0.55)] sm:bottom-24 sm:right-5 sm:h-14 sm:w-14"
             >
-                <CalendarDays aria-hidden="true" className="size-5" />
+                <CalendarDays aria-hidden="true" className="size-7 -rotate-12" />
             </Button>
         )
     }
