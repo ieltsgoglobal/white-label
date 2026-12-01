@@ -119,10 +119,10 @@ export function CoachingClassesCalander() {
                                         <Badge
                                             key={`${event.title}-${eventIndex}`}
                                             variant="outline"
-                                            className={`flex w-full flex-wrap items-baseline justify-between gap-x-2 whitespace-normal rounded-md px-2.5 py-1.5 text-sm font-semibold ${getCoachingClassBadgeStyle(event.title)}`}
+                                            className={`block w-full truncate rounded-md px-2.5 py-1.5 text-sm font-semibold ${getCoachingClassBadgeStyle(event.title)}`}
                                         >
                                             <span>{event.title}</span>
-                                            {event.time && <span className="text-xs font-medium opacity-80">{event.time}</span>}
+                                            {event.time && <span className="float-right ml-2 font-medium opacity-80">{event.time}</span>}
                                         </Badge>
                                     ))}
                                 </div>
