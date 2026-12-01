@@ -1,14 +1,28 @@
+type CoachingCourseTitle =
+    | "IELTS" | "PTE" | "DET" | "TOEFL" | "GRE/GMAT" | "SAT"
+    | "German (A1)" | "German (A2)" | "German (B1)"
+    | "French (A1)" | "French (A2)" | "French (B1)";
+
+type MonthNumber = "01" | "02" | "03" | "04" | "05" | "06" | "07" | "08" | "09" | "10" | "11" | "12";
+type MonthName =
+    | "January" | "February" | "March" | "April" | "May" | "June"
+    | "July" | "August" | "September" | "October" | "November" | "December";
+type MonthAbbreviation = "Jan" | "Feb" | "Mar" | "Apr" | "May" | "Jun" | "Jul" | "Aug" | "Sep" | "Oct" | "Nov" | "Dec";
+type NonZeroDigit = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+type DayOfMonth = `${NonZeroDigit | 10 | 20 | 30 | 31}` | `${1 | 2}${NonZeroDigit}`;
+type CoachingClassStartTime = `${NonZeroDigit | 10 | 11 | 12}:${0 | 1 | 2 | 3 | 4 | 5}${0 | NonZeroDigit} ${"AM" | "PM"}`;
+
 type CoachingClassesCalendarMonth = {
-    id: string;
-    title: string;
-    range: string;
-    badgeMonth: string;
+    id: `${number}-${MonthNumber}`;
+    title: `${MonthName} ${number}`;
+    range: `${MonthAbbreviation} ${number}, ${number} - ${MonthAbbreviation} ${number}, ${number}`;
+    badgeMonth: MonthAbbreviation;
     days: {
-        date: string;
+        date: DayOfMonth;
         muted?: boolean;
         events: {
-            title: string;
-            time: string;
+            title: CoachingCourseTitle;
+            time: CoachingClassStartTime;
         }[];
     }[];
 };
@@ -2785,10 +2799,10 @@ export const COACHING_CLASSES_KC_DATA = [
             { date: "1", events: [{ title: "French (A1)", time: "8:30 PM" }] },
             { date: "2", events: [{ title: "IELTS", time: "6:00 PM" }] },
             { date: "3", events: [{ title: "PTE", time: "6:00 PM" }] },
-            { date: "4", events: [{ title: "German (A2)", time: "8:00 AM" }, { title: "French (A2)", time: "4:30 PM" }, { title: "dMAT (Core Module)", time: "10:00 PM" }] },
-            { date: "5", events: [{ title: "IELTS", time: "8:00 AM" }, { title: "English Language Coaching", time: "10:00 PM" }] },
+            { date: "4", events: [{ title: "German (A2)", time: "8:00 AM" }, { title: "French (A2)", time: "4:30 PM" }] },
+            { date: "5", events: [{ title: "IELTS", time: "8:00 AM" }] },
             { date: "6", events: [] },
-            { date: "7", events: [{ title: "German (A1)", time: "6:30 PM" }, { title: "dMAT (General Academic Module)", time: "8:00 PM" }] },
+            { date: "7", events: [{ title: "German (A1)", time: "6:30 PM" }] },
             { date: "8", events: [{ title: "DET", time: "7:00 AM" }] },
             { date: "9", events: [{ title: "IELTS", time: "8:00 PM" }] },
             { date: "10", events: [] },
