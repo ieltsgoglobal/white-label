@@ -10,6 +10,7 @@ import {
   Handshake,
   CalendarDays,
   Keyboard,
+  NotebookPen,
   Home
 } from "lucide-react";
 
@@ -113,6 +114,11 @@ export function getMenuList(pathname: string): Group[] {
           href: "/contact",
           label: "Contact",
           icon: Users
+        },
+        {
+          href: "/log-changes",
+          label: "What’s New",
+          icon: NotebookPen
         },
         {
           href: "",
