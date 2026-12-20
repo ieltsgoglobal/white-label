@@ -133,7 +133,7 @@ export default function ListeningUI({
     }
 
     return (
-        <div className="space-y-10 p-6 bg-muted-foreground/10">
+        <div data-highlight-version={forceRender} data-highlight-scope={`listening-highlights:${JSON.stringify([testPath, history_attempt_data?.attempt_id, currentIndex])}`} className="space-y-10 p-6 bg-muted-foreground/10">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
                 <AudioPlayer key={currentIndex} src={currentAudioUrl} />
                 <QuizStatusCard

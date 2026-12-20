@@ -4,9 +4,7 @@ import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { ScrollArea } from "@/components/ui/scroll-area"
-import { ReadingPassagegetHighlightedWords, ReadingPassagetoggleHighlightedWord } from "../_utils/highlight-passage-text"
 import { Info } from "lucide-react"
-import { useState } from "react"
 
 interface PassageDisplayProps {
     title: string
@@ -96,7 +94,7 @@ export default function PassageDisplay({
 
                 {/* === Content Section === */}
                 <CardContent className="flex-1 p-0 overflow-hidden">
-                    <div className="space-y-6 text-base leading-relaxed text-muted-foreground">
+                    <div data-highlight-scope={`reading-highlights:${JSON.stringify([task_part, title, text])}`} className="space-y-6 text-base leading-relaxed text-muted-foreground">
                         {paragraphs.map((para, i) => (
                             <div key={i} className="flex flex-col items-start gap-1">
                                 {/* Paragraph label (A, B, C, ...) */}
@@ -104,7 +102,7 @@ export default function PassageDisplay({
                                     {getParagraphLabel(i)}
                                 </span>
                                 {/* Paragraph text */}
-                                <p className="flex-1"><HighlightedPara text={para} title={title} /></p>
+                                <p className="flex-1">{para}</p>
                             </div>
                         ))}
                     </div>
@@ -114,41 +112,14 @@ export default function PassageDisplay({
     )
 }
 
-function HighlightedPara({ text, title }: { text: string, title: string }) {
-    const [, rerender] = useState(0);
-    const highlighted = ReadingPassagegetHighlightedWords();
-    let pos = 0;
-
-    return (
-        <p>
-            {text.split(/(\b[\w'-]+\b)/g).map((word) => {
-                const key = `${title.slice(0, 6)}-${pos}-${pos += word.length}`;
-
-                return (
-                    <span
-                        key={key}
-                        onDoubleClick={() => {
-                            ReadingPassagetoggleHighlightedWord(key, word);
-                            rerender(n => n + 1);
-                        }}
-                        className={highlighted[key] ? "bg-yellow-200 text-foreground rounded px-1" : ""}
-                    >
-                        {word}
-                    </span>
-                );
-            })}
-        </p>
-    );
-}
-
 function Instructions() {
     const highlightInstructions = getTextHighlightInstructions()
 
     /** Returns the copy displayed in the text-highlighting help popover. */
     function getTextHighlightInstructions(): string[] {
         return [
-            "Double-click a word to highlight it.",
-            "Double-click a highlighted word again to remove the highlight.",
+            "Drag across text to highlight it.",
+            "Click highlighted text to remove the highlight.",
         ]
     }
     return (
