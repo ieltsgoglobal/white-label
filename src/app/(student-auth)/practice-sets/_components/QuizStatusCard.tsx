@@ -3,28 +3,24 @@ import { Card, CardHeader, CardContent, CardFooter } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
 import { Label } from "@/components/ui/label"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { useEffect, useState } from "react"
-import { calculatePracticeSetScore } from "../listening/_utils/misc"
 import ReportErrorModal from "@/components/practice-sets/report-error/ReportErrorModal"
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { useState } from "react"
+import { calculatePracticeSetScore, type AttemptWithCorrectAnswers } from "../listening/_utils/misc"
 import { Info } from "lucide-react"
+import { QuizTimer } from "./QuizTimer"
 
-type AttemptWithCorrectAnswers = {
-  user: string;
-  correct: string;
-};
-
-const TOTAL_QUESTIONS = 40;
+const TOTAL_QUESTIONS = 40
 const MAX_WRITING_BAND = 9
 
-export function QuizStatusCard({
+export default function QuizStatusCard({
   NextSet,
   PrevSet,
   currentIndex,
   CheckResulsts,
   MAX_INDEX,
   userAttemptsWithAnswers,
-  overallWritingScore,
+  history_attempt_data_attempt_id,
   testPath
 }: {
   NextSet: () => void
@@ -32,50 +28,14 @@ export function QuizStatusCard({
   currentIndex: number
   CheckResulsts: (data: { startedAt: Date; timeTaken: number }) => Promise<void>
   MAX_INDEX: number,
+  history_attempt_data_attempt_id?: string
   userAttemptsWithAnswers?: AttemptWithCorrectAnswers[] // not present in writing and speaking
-  overallWritingScore?: number | null
   testPath: string
 }) {
-  const [startedAt] = useState<Date>(new Date())
-  const [timeTaken, setTimeTaken] = useState<number>(0) // seconds
-  const [isPaused, setIsPaused] = useState(false)
   const [hasPressedCheckResults, setHasPressedCheckResults] = useState(false)
+  const [userScoreAfterSubmission, setUserScoreAfterSubmission] = useState<number | null>(null)
 
-  const [userScoreAfterSubmission, setUserScoreAfterSubmission] = useState<number | null>(null) // null means not submitted yet
-
-  const [reportErrorOpen, setReportErrorOpen] = useState(false);
-
-  useEffect(() => {
-    if (hasPressedCheckResults && overallWritingScore !== undefined) {
-      setUserScoreAfterSubmission(overallWritingScore ?? 0);
-    }
-  }, [overallWritingScore, hasPressedCheckResults]);
-
-  // Timer updater
-  useEffect(() => {
-    if (isPaused) return
-    const interval = setInterval(() => {
-      setTimeTaken((prev) => prev + 1)
-    }, 1000)
-    return () => clearInterval(interval)
-  }, [isPaused])
-
-  // Format helpers
-  const formatTime = (seconds: number) => {
-    const h = Math.floor(seconds / 3600)
-    const m = Math.floor((seconds % 3600) / 60)
-    const s = seconds % 60
-    const hh = h > 0 ? String(h).padStart(2, "0") + ":" : ""
-    return `${hh}${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`
-  }
-
-  const formatStartedAt = (date: Date) => {
-    const h = date.getHours()
-    const m = String(date.getMinutes()).padStart(2, "0")
-    const hh = h % 12 || 12
-    const suffix = h >= 12 ? "PM" : "AM"
-    return `${hh}:${m} ${suffix}`
-  }
+  if (history_attempt_data_attempt_id) { return <QuizStatusCardReview {...{ NextSet, PrevSet, currentIndex, MAX_INDEX, testPath }} /> }
 
   return (
     <Card className="bg-card text-card-foreground">
@@ -84,65 +44,13 @@ export function QuizStatusCard({
 
       <CardContent className="grid gap-4 mt-6">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {/* Started At */}
-          <div className="rounded-md border p-3">
-            <Label htmlFor="started-at" className="text-muted-foreground">
-              Started At
-            </Label>
-            <div id="started-at" className="mt-1 font-medium">
-              {formatStartedAt(startedAt)}
-            </div>
-          </div>
+          <QuizTimer finished={hasPressedCheckResults} />
 
-          {/* Time Taken */}
-          <div className="rounded-md border p-3">
-            <Label htmlFor="time-taken" className="text-muted-foreground">
-              Time Taken
-            </Label>
-            <div id="time-taken" className="mt-1 font-medium tabular-nums">
-              {formatTime(timeTaken)}
-            </div>
-          </div>
-
-          {hasPressedCheckResults ? (
-            <>
-              {/* Score (only after submission) */}
-              <div className="rounded-md border p-3 border-green-600 bg-green-50">
-                <Label className="text-muted-foreground text-green-600">Score</Label>
-                <div className="mt-1 font-medium tabular-nums text-green-600">
-                  {userScoreAfterSubmission !== null
-                    ? `${userScoreAfterSubmission}/${overallWritingScore !== undefined && overallWritingScore !== null ? MAX_WRITING_BAND : TOTAL_QUESTIONS}`
-                    : "-"}
-                </div>
-              </div>
-            </>
-          ) : (
-            <>
-              {/* Pause Timer */}
-              < div className="flex lg:flex-col items-center justify-between rounded-md border p-3">
-                <div className="flex flex-col">
-                  <Label htmlFor="pause-timer" className="text-muted-foreground">
-                    Pause Timer
-                  </Label>
-                  <span id="pause-timer-desc" className="sr-only">
-                    Press to pause the timer
-                  </span>
-                </div>
-                <Button onClick={() => setIsPaused((prev) => !prev)} id="pause-timer" aria-describedby="pause-timer-desc" variant="secondary">
-                  {isPaused ? 'Play' : 'Stop'}
-                </Button>
-              </div>
-            </>
+          {hasPressedCheckResults && (
+            <QuizScore score={userScoreAfterSubmission} />
           )}
 
-          {/* Flag for review */}
-          <div className="flex lg:flex-col items-center justify-between rounded-md border p-3">
-            <Label htmlFor="flag-review" className="text-muted-foreground">
-              Report Error
-            </Label>
-            <Switch onCheckedChange={setReportErrorOpen} id="flag-review" aria-label="Flag this question for review" />
-            <ReportErrorModal open={reportErrorOpen} onOpenChange={setReportErrorOpen} testPath={testPath} />
-          </div>
+          <ReportErrorControl testPath={testPath} />
         </div>
       </CardContent >
 
@@ -175,19 +83,11 @@ export function QuizStatusCard({
               if (hasPressedCheckResults) return
 
               // When "Check Results" is pressed:
-              await CheckResulsts({ startedAt, timeTaken });
+              await CheckResulsts({ startedAt: new Date(Date.now() - 120_000), timeTaken: 120 });
               setHasPressedCheckResults(true);
-              setIsPaused(true)
-
-              // ----------------- CALCULATE SCORE ------------------
-
-              // if userAttemptsWithAnswers is not null means, section is not writing nor speaking
               if (userAttemptsWithAnswers) {
-                const score = calculatePracticeSetScore(userAttemptsWithAnswers);
-                setUserScoreAfterSubmission(score);
+                setUserScoreAfterSubmission(calculatePracticeSetScore(userAttemptsWithAnswers))
               }
-
-              if (overallWritingScore !== undefined) setUserScoreAfterSubmission(overallWritingScore ?? 0)
             }}
             variant="outline"
             aria-label="Check results"
@@ -195,22 +95,14 @@ export function QuizStatusCard({
             End & Check Results
           </Button>
 
-          <Button
-            variant={"outline"}
-            className="text-muted-foreground/80"
-            // switched to window.location.href cuz we want DOM to render from scratch
-            // so that side-effects can trigger in src/app/(student-auth)/practice-sets/layout.tsx
-            onClick={() => { window.location.href = "/practice-sets" }}
-          >
-            Dashboard / New Test
-          </Button>
+          <DashboardButton />
         </div>
       </CardFooter>
     </Card >
   )
 }
 
-export default QuizStatusCard
+// MISC CODE
 
 function SubmissionInstructions() {
   return (
@@ -230,5 +122,174 @@ function SubmissionInstructions() {
         You can submit only after reaching the final section. Use Next Section to continue.
       </PopoverContent>
     </Popover>
+  )
+}
+
+function ReportErrorControl({ testPath }: { testPath: string }) {
+  const [reportErrorOpen, setReportErrorOpen] = useState(false)
+
+  return (
+    <div className="flex lg:flex-col items-center justify-between rounded-md border p-3">
+      <Label htmlFor="flag-review" className="text-muted-foreground">
+        Report Error
+      </Label>
+      <Switch onCheckedChange={setReportErrorOpen} id="flag-review" aria-label="Flag this question for review" />
+      <ReportErrorModal open={reportErrorOpen} onOpenChange={setReportErrorOpen} testPath={testPath} />
+    </div>
+  )
+}
+
+function DashboardButton() {
+  return (
+    <Button
+      variant="outline"
+      className="text-muted-foreground/80"
+      // Reload the document so the practice-sets layout effects run again.
+      // switched to window.location.href cuz we want DOM to render from scratch
+      // so that side-effects can trigger in src/app/(student-auth)/practice-sets/layout.tsx
+      onClick={() => { window.location.href = "/practice-sets" }}
+    >
+      Dashboard / New Test
+    </Button>
+  )
+}
+
+function QuizScore({ score }: { score: number | null }) {
+  return <QuizScoreDisplay score={score} maxScore={TOTAL_QUESTIONS} />
+}
+
+function QuizScoreWriting({ score }: { score: number | null }) {
+  return <QuizScoreDisplay score={score ?? 0} maxScore={score === null ? TOTAL_QUESTIONS : MAX_WRITING_BAND} />
+}
+
+function QuizScoreDisplay({ score, maxScore }: { score: number | null; maxScore: number }) {
+  return (
+    <div className="rounded-md border p-3 border-green-600 bg-green-50">
+      <Label className="text-muted-foreground text-green-600">Score</Label>
+      <div className="mt-1 font-medium tabular-nums text-green-600">
+        {score === null ? "-" : `${score}/${maxScore}`}
+      </div>
+    </div>
+  )
+}
+
+export function QuizCardWriting({
+  NextSet,
+  PrevSet,
+  currentIndex,
+  CheckResulsts,
+  MAX_INDEX,
+  testPath,
+  overallWritingScore,
+}: {
+  NextSet: () => void
+  PrevSet: () => void
+  currentIndex: number
+  CheckResulsts: (data: { startedAt: Date; timeTaken: number }) => Promise<void>
+  MAX_INDEX: number
+  testPath: string
+  overallWritingScore: number | null
+}) {
+  const [hasPressedCheckResults, setHasPressedCheckResults] = useState(false)
+
+  return (
+    <Card className="bg-card text-card-foreground">
+      <CardHeader className="hidden">
+      </CardHeader>
+
+      <CardContent className="grid gap-4 mt-6">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <QuizTimer finished={hasPressedCheckResults} />
+
+          {hasPressedCheckResults && (
+            <QuizScoreWriting score={overallWritingScore} />
+          )}
+
+          <ReportErrorControl testPath={testPath} />
+        </div>
+      </CardContent >
+
+      <CardFooter className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex w-full items-center gap-2 sm:w-auto">
+          <Button
+            variant="ghost"
+            aria-label="Go to previous question"
+            onClick={PrevSet}
+            disabled={currentIndex === 0}
+          >
+            Back
+          </Button>
+          <Button
+            variant="outline"
+            onClick={NextSet}
+            disabled={currentIndex === MAX_INDEX}
+          >
+            Next Section
+          </Button>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {currentIndex !== MAX_INDEX && <SubmissionInstructions />}
+          <Button
+            // disabled so user can only submit on last section of test
+            disabled={hasPressedCheckResults || currentIndex !== MAX_INDEX}
+            onClick={async () => {
+              if (hasPressedCheckResults) return
+
+              // When "Check Results" is pressed:
+              await CheckResulsts({ startedAt: new Date(Date.now() - 120_000), timeTaken: 120 });
+              setHasPressedCheckResults(true);
+            }}
+            variant="outline"
+            aria-label="Check results"
+          >
+            End & Check Results
+          </Button>
+
+          <DashboardButton />
+        </div>
+      </CardFooter>
+    </Card >
+  )
+}
+
+function QuizStatusCardReview({
+  NextSet,
+  PrevSet,
+  currentIndex,
+  MAX_INDEX,
+  testPath,
+}: {
+  NextSet: () => void
+  PrevSet: () => void
+  currentIndex: number
+  MAX_INDEX: number
+  testPath: string
+}) {
+  return (
+    <Card className="bg-card text-card-foreground">
+      <CardContent />
+      <CardFooter className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex w-full items-center gap-2 sm:w-auto">
+          <Button
+            variant="ghost"
+            aria-label="Go to previous question"
+            onClick={PrevSet}
+            disabled={currentIndex === 0}
+          >
+            Back
+          </Button>
+          <Button
+            variant="outline"
+            onClick={NextSet}
+            disabled={currentIndex === MAX_INDEX}
+          >
+            Next Section
+          </Button>
+        </div>
+
+        <DashboardButton />
+      </CardFooter>
+    </Card>
   )
 }

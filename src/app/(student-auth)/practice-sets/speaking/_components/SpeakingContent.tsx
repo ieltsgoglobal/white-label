@@ -1,6 +1,7 @@
 import NotFound from "@/app/not-found";
 import SpeakingUI from "./SpeakingUI";
 import { buidSpeakingTest } from "../_utils/buildSpeakingTest";
+import { getPracticeSetSpeakingAttempt } from "@/lib/superbase/practice-sets/user-submissions";
 
 interface SpeakingQuestion {
     id: number
@@ -13,12 +14,13 @@ export interface SpeakingPart {
     questions: SpeakingQuestion[]
 }
 
-export default async function SpeakingContent() {
+export default async function SpeakingContent({ searchParams }: { searchParams: { attemptId?: string | string[] } }) {
 
-    const { speakingQuestionWithAudioUrl, testPath } = await buidSpeakingTest();
+    const history_attempt_data = typeof searchParams.attemptId === "string" ? await getPracticeSetSpeakingAttempt(searchParams.attemptId) : null;
 
     try {
-        return <SpeakingUI speakingData={speakingQuestionWithAudioUrl ?? []} testPath={testPath} />
+        const { speakingQuestionWithAudioUrl, testPath } = await buidSpeakingTest({ history_attempt_data_test_path: history_attempt_data?.test_path, });
+        return <SpeakingUI key={history_attempt_data?.id ?? testPath} speakingData={speakingQuestionWithAudioUrl ?? []} testPath={testPath} history_attempt_data={history_attempt_data} />
 
     } catch (err) {
         console.error(err);

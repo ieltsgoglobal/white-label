@@ -11,7 +11,7 @@ import { getPracticeSetsReadingSubmissions } from "@/lib/superbase/practice-sets
  *  - `passages`: array of reading passages (task_1, task_2, task_3)
  *  - `testPath`: unique test identifier like "book_10/test_3"
  */
-export async function buildReadingTest() {
+export async function buildReadingTest({ history_attempt_data_test_path }: { history_attempt_data_test_path?: string } = {}) {
 
     // ------------------------------------------------
     // ------------- DETERMINE TEST PATH --------------
@@ -30,10 +30,7 @@ export async function buildReadingTest() {
 
     // 2️⃣ Derive a canonical testPath (used for find reading questions from s3 bucket)
     // Example: "book_10/test_3"
-    const testPath = logicalPaths[0]
-        .split("/")
-        .slice(0, 2)
-        .join("/");
+    const testPath = history_attempt_data_test_path ?? logicalPaths[0].split("/").slice(0, 2).join("/");
 
 
     // ------------------------------------------------

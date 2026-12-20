@@ -7,8 +7,9 @@ import SoundTest from "@/components/mock-tests/sound-check/SoundTest";
 import { useEffect, useState } from "react";
 import { saveCurrentMockSection, setReviewMode } from "@/lib/mock-tests/indexedDb";
 import { normalizePracticeSetsAnswers, transformAnswerAttemptsToJson } from "../_utils/misc";
-import { getPracticeSetAnswers, initializePracticeSet, storePracticeSetCorrectAnswers } from "@/lib/practice-sets/user-submissions/sessionStorage";
+import { getPracticeSetAnswers, initializePracticeSet, storePracticeSetCorrectAnswers, updatePracticeSetAnswers } from "@/lib/practice-sets/user-submissions/sessionStorage";
 import { insertListeningSubmission } from "@/lib/superbase/practice-sets/user-submissions";
+import type { getPracticeSetAttempt } from "@/lib/superbase/practice-sets/user-submissions";
 
 type AttemptWithCorrectAnswers = {
     user: string;
@@ -24,11 +25,13 @@ export default function ListeningUI({
     questions,
     testPath,
     answers,
+    history_attempt_data,
 }: {
     audioUrls: string[];
     questions: any[][];
     testPath: string
     answers: string[]
+    history_attempt_data: Awaited<ReturnType<typeof getPracticeSetAttempt>>;
 }) {
     const [hasCompletedSoundCheck, setHasCompletedSoundCheck] = useState(false);
 
@@ -49,11 +52,13 @@ export default function ListeningUI({
 
     // turn OFF isReviewMode on load
     useEffect(() => {
+        if (history_attempt_data) { setReviewMode(true); return }
         setReviewMode(false)
     }, [])
 
     // Initialize empty listening answers in session storage
     useEffect(() => {
+        if (history_attempt_data) return
         initializePracticeSet("practice-sets-listening")
     }, [])
 
@@ -80,6 +85,13 @@ export default function ListeningUI({
         window.addEventListener("update-practice-set", handleUpdate);
         return () => window.removeEventListener("update-practice-set", handleUpdate);
     }, []);
+
+    // update the sessionStorage with answers stored-in-db during review with attempid in params
+    useEffect(() => {
+        if (!history_attempt_data) return
+        const savedAnswers = Object.fromEntries(Object.entries(history_attempt_data.answers ?? {}).map(([number, answer]) => [number, (answer as { user?: string } | null)?.user ?? "",]),)
+        updatePracticeSetAnswers("practice-sets-listening", savedAnswers)
+    }, [history_attempt_data])
 
     // -------------------------------------------------
     // Store the correct answers (from S3) on mount
@@ -125,6 +137,7 @@ export default function ListeningUI({
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
                 <AudioPlayer key={currentIndex} src={currentAudioUrl} />
                 <QuizStatusCard
+                    history_attempt_data_attempt_id={history_attempt_data?.attempt_id}
                     NextSet={() => setCurrentIndex((prev) => Math.min(prev + 1, MAX_LECTURES - 1))}
                     PrevSet={() => setCurrentIndex((prev) => Math.max(prev - 1, 0))}
                     currentIndex={currentIndex}

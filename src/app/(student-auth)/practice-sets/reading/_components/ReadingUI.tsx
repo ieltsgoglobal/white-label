@@ -6,9 +6,10 @@ import QuizStatusCard from "../../_components/QuizStatusCard";
 import PassageDisplay from "./PassageDisplay";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { saveCurrentMockSection, setReviewMode } from "@/lib/mock-tests/indexedDb";
-import { getPracticeSetAnswers, initializePracticeSet, storePracticeSetCorrectAnswers } from "@/lib/practice-sets/user-submissions/sessionStorage";
+import { getPracticeSetAnswers, initializePracticeSet, storePracticeSetCorrectAnswers, updatePracticeSetAnswers } from "@/lib/practice-sets/user-submissions/sessionStorage";
 import { normalizePracticeSetsAnswers, transformAnswerAttemptsToJson } from "../../listening/_utils/misc";
 import { insertReadingSubmission } from "@/lib/superbase/practice-sets/user-submissions";
+import type { getPracticeSetAttempt } from "@/lib/superbase/practice-sets/user-submissions";
 
 type AttemptWithCorrectAnswers = {
     user: string;
@@ -20,7 +21,13 @@ const MAX_PASSAGES = 3;
 const TOTAL_QUESTIONS = 40;
 
 
-export default function ReadingUI({ questions, passages, answers, testPath }: { questions: any[], passages: any[], answers: string[], testPath: string }) {
+export default function ReadingUI({ questions, passages, answers, testPath, history_attempt_data }: {
+    questions: any[];
+    passages: any[];
+    answers: string[];
+    testPath: string;
+    history_attempt_data: Awaited<ReturnType<typeof getPracticeSetAttempt>>;
+}) {
     const [currentIndex, setCurrentIndex] = useState(0);
     const currentQuestions = questions[currentIndex] || [];
     const currentPassage = passages[currentIndex] || {};
@@ -37,11 +44,13 @@ export default function ReadingUI({ questions, passages, answers, testPath }: { 
 
     // turn OFF isReviewMode on load
     useEffect(() => {
+        if (history_attempt_data) { setReviewMode(true); return }
         setReviewMode(false)
     }, [])
 
     // Initialize empty listening answers in session storage
     useEffect(() => {
+        if (history_attempt_data) return
         initializePracticeSet("practice-sets-reading")
     }, [])
 
@@ -68,6 +77,13 @@ export default function ReadingUI({ questions, passages, answers, testPath }: { 
         window.addEventListener("update-practice-set", handleUpdate);
         return () => window.removeEventListener("update-practice-set", handleUpdate);
     }, []);
+
+    // update the sessionStorage with answers stored-in-db during review with attempid in params
+    useEffect(() => {
+        if (!history_attempt_data) return
+        const savedAnswers = Object.fromEntries(Object.entries(history_attempt_data.answers ?? {}).map(([number, answer]) => [number, (answer as { user?: string } | null)?.user ?? "",]),)
+        updatePracticeSetAnswers("practice-sets-reading", savedAnswers)
+    }, [history_attempt_data])
 
     // -------------------------------------------------
     // Store the correct answers (from S3) on mount
@@ -107,6 +123,7 @@ export default function ReadingUI({ questions, passages, answers, testPath }: { 
     return (
         <div className="space-y-10 p-6 bg-muted-foreground/10">
             <QuizStatusCard
+                history_attempt_data_attempt_id={history_attempt_data?.attempt_id}
                 NextSet={() => { setCurrentIndex((prev) => Math.min(prev + 1, MAX_PASSAGES - 1)) }}
                 PrevSet={() => { setCurrentIndex((prev) => Math.max(prev - 1, 0)) }}
                 currentIndex={currentIndex}

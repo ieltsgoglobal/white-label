@@ -2,7 +2,7 @@
 
 import WritingQuestionDisplay from "@/components/mock-tests/writing-task/writingQuestionDisplay";
 import { useEffect, useRef, useState } from "react"
-import QuizStatusCard from "../../_components/QuizStatusCard";
+import { QuizCardWriting } from "../../_components/QuizStatusCard";
 import { evaluateWriting } from "@/lib/mock-tests/writing/evaluateWriting";
 import EvalutaingTaskLoaderModal from "@/components/loaders/mock-tests/writing/evaluating-task-modal";
 import { formatPracticeWritingQuestions } from "../_utils/formatPracticeWritingQuestions";
@@ -120,7 +120,7 @@ export default function WritingUI({ writingQuestions, sampleAnswers, writingQues
             {/* loader model while evaluating answers */}
             <EvalutaingTaskLoaderModal visible={evaluatingResponse} />
 
-            <QuizStatusCard
+            <QuizCardWriting
                 NextSet={() => {
                     if (currentIndex < TOTAL_WRITING_TASKS - 1) {
                         setCurrentIndex((prev) => prev + 1);

@@ -6,10 +6,18 @@ import SpeakingResponseTimer from "@/components/mock-tests/additional-ui/speakin
 import SpeakingPagination from "@/components/mock-tests/speaking-task/speakingPagination";
 import React, { useEffect } from "react";
 import StartSectionConfirmationModal, { EndSectionConfirmationModel } from "./StartSectionConfirmationModal";
-import { getPracticeSetSpeakingAnswers, getPracticeSetsSpeakingScores, initializePracticeSetSpeaking } from "@/lib/practice-sets/user-submissions/sessionStorage";
+import {
+    clearPracticeSetsSpeakingScores,
+    getPracticeSetSpeakingAnswers,
+    getPracticeSetsSpeakingScores,
+    initializePracticeSetSpeaking,
+    storePracticeSetsSpeakingScores,
+    updatePracticeSetSpeakingAnswers,
+} from "@/lib/practice-sets/user-submissions/sessionStorage";
 import SpeakingReviewPage from "@/components/mock-tests/additional-ui/review-components/speaking/SpeakingReviewPage";
 import { Button } from "@/components/ui/button";
 import { insertSpeakingSubmission } from "@/lib/superbase/practice-sets/user-submissions";
+import type { PracticeSetsSpeakingSubmission } from "../../_utils/santizeGetUserSubmissions";
 import SpeakingInstructionManager from "./SpeakingInstructionManager";
 
 interface SpeakingQuestion {
@@ -24,16 +32,20 @@ export interface SpeakingPart {
     questions: SpeakingQuestion[]
 }
 
-export default function SpeakingUI({ speakingData, testPath }: { speakingData: SpeakingPart[], testPath: string }) {
+export default function SpeakingUI({ speakingData, testPath, history_attempt_data }: {
+    speakingData: SpeakingPart[];
+    testPath: string;
+    history_attempt_data: PracticeSetsSpeakingSubmission | null;
+}) {
 
     const [stage, setStage] = React.useState<0 | 1 | 2 | 3>(0)
     const memoizedSpeakingData = React.useMemo(() => speakingData, [speakingData])
-
 
     // -------------------------------------------------
     // ------ Initialize empty speaking answers --------
     // -------------------------------------------------
     useEffect(() => {
+        if (history_attempt_data) return
         initializePracticeSetSpeaking()
     }, [])
 
@@ -60,7 +72,17 @@ export default function SpeakingUI({ speakingData, testPath }: { speakingData: S
         }
     }
 
+    // update the sessionStorage with answers stored-in-db during review with attempid in params
+    useEffect(() => {
+        if (!history_attempt_data || !history_attempt_data.user_scores) return
 
+        storePracticeSetsSpeakingScores(history_attempt_data.user_scores);
+        updatePracticeSetSpeakingAnswers(history_attempt_data.user_responses ?? []);
+
+        setStage(3);
+    }, [history_attempt_data]);
+
+    if (history_attempt_data && stage !== 3) { return <p className="p-4" role="status">Loading speaking attempt…</p>; }
 
     return (
         <>

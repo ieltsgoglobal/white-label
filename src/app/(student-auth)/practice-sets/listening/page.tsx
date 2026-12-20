@@ -5,10 +5,11 @@ import { Suspense } from "react";
 import ListeningContent from "./_components/ListeningContent";
 import DotPulseLoader from "@/components/loaders/mock-tests/speaking/DotPulseLoader";
 
-export default function Page() {
+export default async function Page({ searchParams }: { searchParams: { attemptId?: string | string[] }; }) {
+
     return (
         <Suspense fallback={<DotPulseLoader />}>
-            <ListeningContent />
+            <ListeningContent searchParams={searchParams} />
         </Suspense>
     );
 }

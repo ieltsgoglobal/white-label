@@ -51,18 +51,13 @@ function SessionsTable({ sessions }: { sessions: Session[] }) {
             {columns.map((col, colIndex) => {
               const value = row[col]
 
-              // if (col === "review link") {
-              //   return (
-              //     <TableCell key={colIndex}>
-              //       <a
-              //         href={value}
-              //         className="text-primary underline underline-offset-4"
-              //       >
-              //         Review
-              //       </a>
-              //     </TableCell>
-              //   )
-              // }
+              if (col === "Review") {
+                return (
+                  <TableCell key={colIndex}>
+                    <a href={value} className="text-primary underline underline-offset-4">Review</a>
+                  </TableCell>
+                )
+              }
 
               if (col === "duration min") {
                 return <TableCell key={colIndex}>{value}m</TableCell>

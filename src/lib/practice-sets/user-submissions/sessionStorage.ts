@@ -13,6 +13,8 @@
 // Data structure: AnswerMap = { [questionNumber: number]: string }
 // -------------------------------------------------
 
+import type { SpeakingScores } from "@/app/(student-auth)/practice-sets/_utils/santizeGetUserSubmissions"
+
 type PracticeSetSection = "practice-sets-listening" | "practice-sets-reading"
 type AnswerMap = Record<number, string>
 
@@ -68,6 +70,16 @@ export function updatePracticeSetAnswer(
     sessionStorage.setItem(section, JSON.stringify(data))
 
     // 🔁 Dispatch event → lets UI know answers changed
+    window.dispatchEvent(new Event("update-practice-set"))
+}
+
+// -------------------------------------------------
+// Replace ALL user answers
+// -------------------------------------------------
+export function updatePracticeSetAnswers(section: PracticeSetSection, answers: AnswerMap) {
+    if (typeof window === "undefined") return
+
+    sessionStorage.setItem(section, JSON.stringify(answers))
     window.dispatchEvent(new Event("update-practice-set"))
 }
 
@@ -147,6 +159,15 @@ export function initializePracticeSetSpeaking() {
     console.log("🆕 Initialized practice-sets-speaking in sessionStorage")
 }
 
+// Replace all speaking answers
+// used by review-mode
+export function updatePracticeSetSpeakingAnswers(answers: PracticeSpeakingAnswer[]) {
+    if (typeof window === "undefined") return
+
+    sessionStorage.setItem(PRACTICE_SPEAKING_KEY, JSON.stringify(answers))
+    window.dispatchEvent(new Event("update-pagination"))
+}
+
 // Retrieve all speaking answers
 export function getPracticeSetSpeakingAnswers(): PracticeSpeakingAnswer[] {
     if (typeof window === "undefined") return []
@@ -200,7 +221,7 @@ interface PracticeSpeakingScores {
 const PRACTICE_SPEAKING_SCORES_KEY = "practice-sets-speaking-scores"
 
 // Store scores only during practice sessions
-export function storePracticeSetsSpeakingScores(scores: PracticeSpeakingScores) {
+export function storePracticeSetsSpeakingScores(scores: SpeakingScores) {
     if (typeof window === "undefined") return
 
     sessionStorage.setItem(PRACTICE_SPEAKING_SCORES_KEY, JSON.stringify(scores))

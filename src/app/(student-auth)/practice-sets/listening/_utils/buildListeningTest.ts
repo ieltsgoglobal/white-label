@@ -19,7 +19,7 @@ import { getPracticeSetsListeningSubmissions } from "@/lib/superbase/practice-se
  *   - questions: any[] (flattened list of test questions)
  *   - answers: any[] (fake answers for now)
  */
-export async function buildListeningTest() {
+export async function buildListeningTest({ history_attempt_data_test_path }: { history_attempt_data_test_path?: string } = {}) {
 
     // ------------------------------------------------
     // ------------- DETERMINE TEST PATH --------------
@@ -39,10 +39,7 @@ export async function buildListeningTest() {
     // Derive testHash (assuming all 4 parts belong to the same test)
     // we be later used in storing answers given by the user
     // e.g. "book_20/test_2"
-    const testPath = logicalPaths[0]
-        .split("/")
-        .slice(0, 2) // ["book_20", "test_2"]
-        .join("/");
+    const testPath = history_attempt_data_test_path ?? logicalPaths[0].split("/").slice(0, 2).join("/");
 
 
 

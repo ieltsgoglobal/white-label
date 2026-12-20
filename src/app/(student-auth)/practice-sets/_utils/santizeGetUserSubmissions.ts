@@ -489,7 +489,6 @@ export function sanitizeRecentSessionsTableData(
         const row = {
             "date time": startedAt.toISOString().slice(0, 16).replace("T", " "),
             "duration min": timeTaken,
-            // "review link": `/review/${section}/${sub.test_path}`,
 
         };
 
@@ -519,6 +518,7 @@ export function sanitizeRecentSessionsTableData(
                 "total ques": total,
                 "answered": answered,
                 "skipped": skipped,
+                "Review": `/practice-sets/${section}?attemptId=${encodeURIComponent(sub.attempt_id)}`,
             };
         }
 
@@ -547,6 +547,7 @@ export function sanitizeRecentSessionsTableData(
                 "lexical resource": scores.lexical_resource ?? 0,
                 "fluency & coherence": scores.fluency_and_coherence ?? 0,
                 "grammar": scores.grammatical_range_and_accuracy ?? 0,
+                "Review": `/practice-sets/speaking?attemptId=${encodeURIComponent(sub.id)}`,
             };
         }
 

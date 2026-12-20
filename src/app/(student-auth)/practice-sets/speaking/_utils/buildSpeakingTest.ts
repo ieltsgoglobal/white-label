@@ -4,7 +4,7 @@ import { pickRandomBookAndTest } from "../../_utils/pickRandomBookAndTest";
 import { convertSpeakingData } from "./convertSpeakingData";
 import { userActiveAccess } from "@/lib/auth/session/has-access";
 
-export async function buidSpeakingTest() {
+export async function buidSpeakingTest({ history_attempt_data_test_path }: { history_attempt_data_test_path?: string } = {}) {
 
     // Get all the already attempted questions by user
     const exclude_test_paths = await getPracticeSetsSpeakingSubmissions({ returnOnlyTestPaths: true }) ?? []
@@ -19,7 +19,7 @@ export async function buidSpeakingTest() {
 
     // 2️⃣ Derive a canonical testPath (used for find reading questions from s3 bucket)
     // Example: "book_10/test_3"
-    const testPath = logicalPaths[0]
+    const testPath = history_attempt_data_test_path ?? logicalPaths[0]
         .split("/")
         .slice(0, 2)
         .join("/");

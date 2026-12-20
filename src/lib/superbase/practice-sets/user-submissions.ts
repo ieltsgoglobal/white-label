@@ -2,6 +2,10 @@
 
 import { createClient } from "@supabase/supabase-js"
 import { getSubmitterIdServerSide } from "@/lib/auth/session/check-auth"
+import type {
+    PracticeSetsSpeakingSubmission,
+    PracticeSetsWritingSubmission,
+} from "@/app/(student-auth)/practice-sets/_utils/santizeGetUserSubmissions"
 
 const supabase = createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -16,6 +20,65 @@ type InsertListeningInput = {
 }
 
 type InsertReadingInput = InsertListeningInput
+
+export async function getPracticeSetAttempt(section: string, attemptId: string) {
+    if (section !== "reading" && section !== "listening") return null
+
+    const userId = await getSubmitterIdServerSide()
+    if (!userId) return null
+
+    const table = section === "reading" ? "practice_sets_reading_submissions" : "practice_sets_listening_submissions"
+
+    const { data, error } = await supabase
+        .from(table)
+        .select("attempt_id, test_path, answers, started_at, submitted_at")
+        .eq("attempt_id", attemptId)
+        .eq("user_id", userId)
+        .maybeSingle()
+
+    if (error?.code === "22P02") return null
+    if (error) throw new Error("Failed to fetch practice attempt")
+
+    return data
+}
+
+export async function getPracticeSetWritingAttempt(attemptId: string): Promise<PracticeSetsWritingSubmission | null> {
+    if (!attemptId?.trim()) return null
+
+    const userId = await getSubmitterIdServerSide()
+    if (!userId) return null
+
+    const { data, error } = await supabase
+        .from("practice_sets_writing_submissions")
+        .select("id, user_id, test_path, user_responses_with_scores, started_at, submitted_at, metadata")
+        .eq("id", attemptId)
+        .eq("user_id", userId)
+        .maybeSingle<PracticeSetsWritingSubmission>()
+
+    if (error?.code === "22P02") return null
+    if (error) throw new Error("Failed to fetch writing practice attempt")
+
+    return data
+}
+
+export async function getPracticeSetSpeakingAttempt(attemptId: string): Promise<PracticeSetsSpeakingSubmission | null> {
+    if (!attemptId?.trim()) return null
+
+    const userId = await getSubmitterIdServerSide()
+    if (!userId) return null
+
+    const { data, error } = await supabase
+        .from("practice_sets_speaking_submissions")
+        .select("id, user_id, test_path, user_responses, user_scores, started_at, submitted_at, metadata")
+        .eq("id", attemptId)
+        .eq("user_id", userId)
+        .maybeSingle<PracticeSetsSpeakingSubmission>()
+
+    if (error?.code === "22P02") return null
+    if (error) throw new Error("Failed to fetch speaking practice attempt")
+
+    return data
+}
 
 type InsertWritingInput = {
     testPath: string
