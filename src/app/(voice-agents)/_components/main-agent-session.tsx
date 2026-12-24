@@ -13,15 +13,14 @@ import { AgentControlBar } from '@/components/agents-ui/agent-control-bar';
 import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
-import { AgentToolDisplayHelper } from './agent-tool-display-helper';
+import { MainAgentSessionAvatarDisplay } from './main-agent-session-avatar-display';
 
 type AgentSessionProps = {
     onEndSession?: () => void;
 };
 
 export function ClientAgentSession({ onEndSession }: AgentSessionProps) {
-    const { resolvedTheme } = useTheme();
-    const { microphoneTrack, state } = useAgent();
+    const { state } = useAgent();
     const session = useSessionContext();
     const cameraTrack = session.local.cameraTrack;
 
@@ -47,14 +46,7 @@ export function ClientAgentSession({ onEndSession }: AgentSessionProps) {
                     <div className="flex w-full max-w-3xl flex-col items-center justify-center">
                         <div className="relative flex min-h-[360px] w-full items-center justify-center sm:min-h-[460px]">
                             <div className="absolute h-64 w-64 rounded-full bg-primary/10 blur-3xl sm:h-80 sm:w-80" />
-                            <AgentAudioVisualizerAura
-                                audioTrack={microphoneTrack}
-                                color={state === 'listening' ? '#2563EB' : '#F8FAFC'} // we use it so user can visually tell its thier turn to speak
-                                colorShift={0.04}
-                                size="xl"
-                                state={state}
-                                themeMode={resolvedTheme === 'dark' ? 'dark' : 'light'}
-                            />
+                            <MainAgentSessionAvatarDisplay />
                         </div>
                     </div>
 
@@ -100,8 +92,6 @@ export function ClientAgentSession({ onEndSession }: AgentSessionProps) {
                         />
                     </div>
                 </div>
-
-                <AgentToolDisplayHelper session={session} />
             </section>
         </main>
     );

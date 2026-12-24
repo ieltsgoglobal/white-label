@@ -5,6 +5,8 @@ import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbS
 import { ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { pageMetadata } from "@/lib/utils/seo";
+import UIVerse_VoiceAgentsChooseAgent_Card from "./_components/uiverse-voice-agents-choose-agent-card";
+import VoiceAgentsBillingPopup from "../_components/voice-agents-billing-popup";
 
 export const metadata = pageMetadata(
     "AI IELTS Speaking Partner",
@@ -40,28 +42,40 @@ export default function UsersPage() {
                             Practice real IELTS Speaking tests with an AI examiner.
                             Improve fluency, pronunciation, vocabulary, and confidence through realistic conversations.
                         </p>
-                        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                            <Link href="/agent?agentType=ielts-speaking-partner">
-                                <Button size="lg" className="rounded-full h-12 px-8 text-base">
-                                    Start Speaking Test
-                                    <ArrowRight className="ml-2 size-4" />
-                                </Button>
-                            </Link>
-                        </div>
-                        <div className="flex items-center justify-center gap-4 mt-6 text-sm text-muted-foreground">
-                            <div className="flex items-center gap-1">
-                                <Check className="size-4 text-primary" />
-                                <span>IELTS Part 1 Practice</span>
-                            </div>
-                            <div className="flex items-center gap-1">
-                                <Check className="size-4 text-primary" />
-                                <span>Instant Feedback</span>
-                            </div>
-                            <div className="flex items-center gap-1">
-                                <Check className="size-4 text-primary" />
-                                <span>24×7 Speaking Partner</span>
-                            </div>
-                        </div>
+                    </div>
+
+                    <figure className="mx-auto mb-12 max-w-3xl">
+                        <figcaption className="mb-3 text-center text-sm font-medium text-muted-foreground">
+                            Meet Emma · IELTS Speaking Demo
+                        </figcaption>
+                        <video
+                            className="block max-h-[85vh] w-full rounded-2xl border border-border bg-black"
+                            src="/avatars/iki-introduction-video.mp4"
+                            poster="/avatars/iki-introduction-poster.png"
+                            controls
+                            playsInline
+                            preload="none"
+                            aria-label="Emma introduces IELTS Speaking practice"
+                        />
+                    </figure>
+
+                    <div className="grid justify-items-center gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                        <UIVerse_VoiceAgentsChooseAgent_Card
+                            title={"Part 1\nIntroduction and Interview"}
+                            description="Answer questions about yourself and familiar topics."
+                            href="/agent?agentType=ielts-speaking-partner-task1"
+                        />
+                        <UIVerse_VoiceAgentsChooseAgent_Card
+                            title={"Part 2\nIndividual Long Turn"}
+                            description="Prepare for one minute, then speak for up to two minutes on a cue card topic."
+                            href="/agent?agentType=ielts-speaking-partner-task2"
+                        />
+                        <UIVerse_VoiceAgentsChooseAgent_Card
+                            title={"Part 3\nDiscussion"}
+                            description="Discuss broader questions related to the Part 2 topic."
+                            href="/agent?agentType=ielts-speaking-partner-task3"
+                        />
+                        <VoiceAgentsBillingPopup />
                     </div>
                 </div>
             </PlaceholderContent>
