@@ -1,14 +1,14 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useSession } from '@livekit/components-react';
 
 import { AgentSessionProvider } from '@/components/agents-ui/agent-session-provider';
 import DotPulseLoader from '@/components/loaders/mock-tests/speaking/DotPulseLoader';
-import { useSearchParams } from 'next/navigation';;
+import { useSearchParams } from 'next/navigation';
 import { ClientAgentSession } from '../_components/main-agent-session';
 import { useSidebar } from '@/hooks/use-sidebar';
-import { TokenSource } from 'livekit-client';
+import { RoomEvent, TokenSource } from 'livekit-client';
 
 export type AgentType =
     | 'ielts-speaking-partner-task1'
@@ -29,8 +29,11 @@ export default function Page() {
     }, []);
 
     useEffect(() => {
+        const onDisconnected = () => window.location.replace('/ielts-speaking-partner');
+        session.room.on(RoomEvent.Disconnected, onDisconnected);
         session.start().catch(() => window.location.href = '/agent/unavailable');
         return () => {
+            session.room.off(RoomEvent.Disconnected, onDisconnected);
             session.end();
         };
     }, []);
@@ -39,7 +42,7 @@ export default function Page() {
 
     return (
         <AgentSessionProvider session={session}>
-            <ClientAgentSession onEndSession={async () => { await session.end(); window.history.back(); }} />
+            <ClientAgentSession onEndSession={session.end} />
         </AgentSessionProvider>
     );
 }
