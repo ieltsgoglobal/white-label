@@ -1,14 +1,15 @@
 import { ArrowRightToLineIcon } from 'lucide-react';
 import Link from 'next/link';
-import { useId } from 'react';
+import { useId, type MouseEventHandler } from 'react';
 
 type VoiceAgentsChooseAgentProps = {
     title?: string;
     description?: string;
     href?: string;
+    onClick?: MouseEventHandler<HTMLAnchorElement | HTMLButtonElement>;
 };
 
-export default function UIVerse_VoiceAgentsChooseAgent_Card({ title = 'Less\nbut better', description = 'Everything you need,\nnothing more.', href, }: VoiceAgentsChooseAgentProps) {
+export default function UIVerse_VoiceAgentsChooseAgent_Card({ title = 'Less\nbut better', description = 'Everything you need,\nnothing more.', href, onClick }: VoiceAgentsChooseAgentProps) {
     const filterId = useId();
     const content = (
         <>
@@ -49,9 +50,13 @@ export default function UIVerse_VoiceAgentsChooseAgent_Card({ title = 'Less\nbut
                 </defs>
             </svg>
             {href ? (
-                <Link className="voice-agent-card" href={href}>{content}</Link>
+                <Link className="voice-agent-card" href={href} onClick={onClick}>
+                    {content}
+                </Link>
             ) : (
-                <button type="button" className="voice-agent-card">{content}</button>
+                <button type="button" className="voice-agent-card" onClick={onClick}>
+                    {content}
+                </button>
             )}
         </>
     );

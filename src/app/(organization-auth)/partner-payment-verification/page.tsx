@@ -17,7 +17,7 @@ export default function PartnerPaymentVerification() {
         const params = new URLSearchParams(window.location.search);
         const orderId = params.get("merchantOrderId");
         const amountStr = params.get("amount") || "0";
-        const type = params.get("type") as "B2B_CREDIT_PACKAGE" | "B2C_V1_FIXED" | null;
+        const type = params.get("type") as "B2B_CREDIT_PACKAGE" | "B2C_V1_FIXED" | "B2C_VOICE_AGENTS" | null;
 
         if (params.get("provider") === "dodo") return;
 
@@ -30,6 +30,8 @@ export default function PartnerPaymentVerification() {
         // Set redirect URL based on type
         if (type === "B2B_CREDIT_PACKAGE") {
             setRedirectURL("/admin-dashboard");
+        } else if (type === "B2C_VOICE_AGENTS") {
+            setRedirectURL("/ielts-speaking-partner");
         } else if (type === "B2C_V1_FIXED") {
             setRedirectURL("/practice");
         } else {
@@ -66,7 +68,7 @@ export default function PartnerPaymentVerification() {
         const params = new URLSearchParams(window.location.search);
         const amountStr = params.get("amount") || "0";
         const paymentId = params.get("payment_id");
-        const type = params.get("type") as "B2C_V1_FIXED" | null;
+        const type = params.get("type") as "B2C_VOICE_AGENTS" | "B2C_V1_FIXED" | null;
 
         if (params.get("provider") !== "dodo") return;
 
@@ -78,7 +80,12 @@ export default function PartnerPaymentVerification() {
 
         setMerchantOrderId(paymentId);
         setAmount(parseInt(amountStr));
-        setRedirectURL("/practice");
+
+        if (type === "B2C_VOICE_AGENTS") {
+            setRedirectURL("/ielts-speaking-partner");
+        } else if (type === "B2C_V1_FIXED") {
+            setRedirectURL("/practice");
+        }
 
         const checkStatus = async () => {
             try {

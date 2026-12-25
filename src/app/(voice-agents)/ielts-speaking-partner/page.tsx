@@ -2,11 +2,10 @@ import Link from "@/components/demo/link";
 import PlaceholderContent from "@/components/demo/placeholder-content";
 import { ContentLayout } from "@/components/admin-panel/content-layout";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
-import { ArrowRight, Check } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { pageMetadata } from "@/lib/utils/seo";
-import UIVerse_VoiceAgentsChooseAgent_Card from "./_components/uiverse-voice-agents-choose-agent-card";
-import VoiceAgentsBillingPopup from "../_components/voice-agents-billing-popup";
+import { getUserSession } from "@/lib/auth/session/check-auth";
+import { voiceAgentsDbActions } from "../_actions/voice-agents-db-actions";
+import VoiceAgentsChooser from "./_components/voice-agents-chooser";
 
 export const metadata = pageMetadata(
     "AI IELTS Speaking Partner",
@@ -14,7 +13,12 @@ export const metadata = pageMetadata(
     "/ielts-speaking-partner"
 );
 
-export default function UsersPage() {
+
+export default async function UsersPage() {
+
+    const session = await getUserSession();
+    const secondsRemaining = session?.role === "user" && session.userId ? await voiceAgentsDbActions.getPracticeSeconds(session.userId) : null;
+
     return (
         <ContentLayout title="IELTS GO GLOBAL">
             <Breadcrumb>
@@ -59,24 +63,7 @@ export default function UsersPage() {
                         />
                     </figure>
 
-                    <div className="grid justify-items-center gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                        <UIVerse_VoiceAgentsChooseAgent_Card
-                            title={"Part 1\nIntroduction and Interview"}
-                            description="Answer questions about yourself and familiar topics."
-                            href="/agent?agentType=ielts-speaking-partner-task1"
-                        />
-                        <UIVerse_VoiceAgentsChooseAgent_Card
-                            title={"Part 2\nIndividual Long Turn"}
-                            description="Prepare for one minute, then speak for up to two minutes on a cue card topic."
-                            href="/agent?agentType=ielts-speaking-partner-task2"
-                        />
-                        <UIVerse_VoiceAgentsChooseAgent_Card
-                            title={"Part 3\nDiscussion"}
-                            description="Discuss broader questions related to the Part 2 topic."
-                            href="/agent?agentType=ielts-speaking-partner-task3"
-                        />
-                        <VoiceAgentsBillingPopup />
-                    </div>
+                    <VoiceAgentsChooser secondsRemaining={secondsRemaining} />
                 </div>
             </PlaceholderContent>
         </ContentLayout>

@@ -80,3 +80,42 @@ export function requireB2CCoachingPlan(id: unknown) {
     if (!plan?.isActive) throw new Error("Invalid or inactive B2C coaching planId");
     return plan;
 }
+
+// VOICE AGENTS PLANS PACK
+
+const B2C_VOICE_AGENTS_PLANS = {
+    "b2c-voice-agents-practice": { id: "b2c-voice-agents-practice", title: "Speaking Practice", priceInr: 299, secondsPurchased: 3600, isActive: true, },
+    "b2c-voice-agents-plus": { id: "b2c-voice-agents-plus", title: "Speaking Plus Pack", priceInr: 499, secondsPurchased: 7200, isActive: true, },
+    "b2c-voice-agents-intensive": { id: "b2c-voice-agents-intensive", title: "Speaking Intensive", priceInr: 899, secondsPurchased: 14400, isActive: true, },
+    "b2c-voice-agents-test": { id: "b2c-voice-agents-test", title: "Speaking Test Pack", priceInr: 1, secondsPurchased: 60, isActive: true, },
+} as const;
+
+export type B2CVoiceAgentsPlanId = keyof typeof B2C_VOICE_AGENTS_PLANS;
+
+export function getB2CVoiceAgentsPlans() {
+    return Object.values(B2C_VOICE_AGENTS_PLANS).filter((plan) => plan.isActive);
+}
+
+export function requireB2CVoiceAgentsPlan(id: unknown) {
+    if (typeof id !== "string" || !Object.hasOwn(B2C_VOICE_AGENTS_PLANS, id)) { throw new Error("Invalid B2C voice agents planId"); }
+
+    const plan = B2C_VOICE_AGENTS_PLANS[id as B2CVoiceAgentsPlanId];
+    if (!plan.isActive) throw new Error("Inactive B2C voice agents planId");
+    return plan;
+}
+
+export const DODO_VOICE_AGENTS_PRODUCT_IDS: Record<"test" | "live", Partial<Record<B2CVoiceAgentsPlanId, string>>> = {
+    test: {
+        "b2c-voice-agents-test": "pdt_0NjAz1VjCaE65NKgzrSI2",
+    },
+    live: {
+        "b2c-voice-agents-practice": "pdt_0NurrjNRp9EfgsQNYDVcb",
+        "b2c-voice-agents-plus": "pdt_0Nurrmxj8QZ56CUB8k2J5",
+        "b2c-voice-agents-intensive": "pdt_0NurrsbR8h0bsGiJ0ObxE",
+    },
+};
+
+export function getDodoVoiceAgentsProductId(planId: B2CVoiceAgentsPlanId) {
+    const mode = process.env.NODE_ENV === "production" ? "live" : "test";
+    return DODO_VOICE_AGENTS_PRODUCT_IDS[mode][planId];
+}

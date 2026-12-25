@@ -15,8 +15,9 @@ export async function POST(req: NextRequest) {
 
     const { agentType } = await req.json() as { agentType: AgentType };
 
-    const sessionId = await createPracticeSession();
-    if (typeof sessionId !== "string") return sessionId;
+    const practice = await createPracticeSession();
+    if (practice instanceof NextResponse) return practice;
+    const { sessionId, secondsRemaining } = practice;
 
     const roomName = `voice-practice-${sessionId}`;
     const identity = `voice-user-${sessionId}`;
@@ -24,13 +25,13 @@ export async function POST(req: NextRequest) {
 
     const at = new AccessToken(LIVEKIT_API_KEY, LIVEKIT_API_SECRET, { identity, name: identity });
 
-    at.metadata = JSON.stringify({ agentType });
+    at.metadata = JSON.stringify({ agentType, secondsRemaining });
 
     at.addGrant({ room: roomName, roomJoin: true, canPublish: true, canSubscribe: true });
 
     at.roomConfig = new RoomConfiguration({ agents: [new RoomAgentDispatch({ agentName })] });
 
-    return NextResponse.json({ token: await at.toJwt(), serverUrl: LIVEKIT_URL, roomName });
+    return NextResponse.json({ token: await at.toJwt(), serverUrl: LIVEKIT_URL, roomName, secondsRemaining });
 }
 
 async function createPracticeSession() {
@@ -39,10 +40,11 @@ async function createPracticeSession() {
         return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const session = await voiceAgentsDbActions().sessions.create(user.userId) as { id: string } | null;
+    const balance = await voiceAgentsDbActions.getVoiceAgentsTimeBalance(user.userId);
+    const session = await voiceAgentsDbActions.createVoiceAgentsSession(user.userId);
     if (!session?.id) {
         return NextResponse.json({ error: "Could not create practice session" }, { status: 500 });
     }
 
-    return session.id;
+    return { sessionId: session.id, secondsRemaining: balance?.seconds_remaining ?? 0 };
 }

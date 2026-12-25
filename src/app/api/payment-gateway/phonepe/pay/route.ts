@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { randomUUID } from 'crypto';
-import { B2CPlanId, computeB2CAmountPaise, requireB2CCoachingPlan, requireB2CPlan } from '@/app/data/plans/b2c-plans';
+import { B2CPlanId, computeB2CAmountPaise, requireB2CCoachingPlan, requireB2CPlan, requireB2CVoiceAgentsPlan } from '@/app/data/plans/b2c-plans';
 import { B2BPlanId, computeB2BAmountPaise, requireB2BPlan } from '@/app/data/plans/b2b-plans';
 import { phonePeFetch } from '@/lib/phonepe/client';
 
@@ -12,6 +12,7 @@ export async function POST(req: NextRequest) {
     let amount: number | undefined = undefined;
     let usersPurchased: number | undefined;
     let duration: number | undefined;
+    let voice_secondsPurchased: number | undefined;
 
     // 🔹 B2B flow
     if (TYPE?.includes("B2B")) {
@@ -30,6 +31,12 @@ export async function POST(req: NextRequest) {
         amount = Math.round(plan.priceInr * 100);
     }
 
+    if (TYPE === "B2C_VOICE_AGENTS") {
+        const plan = requireB2CVoiceAgentsPlan(planId);
+        amount = Math.round(plan.priceInr * 100);
+        voice_secondsPurchased = plan.secondsPurchased;
+    }
+
     if (amount === undefined) { return NextResponse.json({ error: "Invalid TYPE" }, { status: 400 }) }
 
     const merchantOrderId = randomUUID();
@@ -43,7 +50,7 @@ export async function POST(req: NextRequest) {
             merchantOrderId,
             amount,
             metaInfo: {
-                udf1: JSON.stringify({ orgId, usersPurchased, TYPE, userId, duration }),
+                udf1: JSON.stringify({ orgId, usersPurchased, TYPE, userId, duration, voice_secondsPurchased }),
                 udf2: "",
                 udf3: "",
                 udf4: "",
