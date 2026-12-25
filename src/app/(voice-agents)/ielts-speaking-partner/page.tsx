@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import Link from "@/components/demo/link";
 import PlaceholderContent from "@/components/demo/placeholder-content";
 import { ContentLayout } from "@/components/admin-panel/content-layout";
@@ -8,7 +9,7 @@ import { voiceAgentsDbActions } from "../_actions/voice-agents-db-actions";
 import VoiceAgentsChooser from "./_components/voice-agents-chooser";
 
 export const metadata = pageMetadata(
-    "AI IELTS Speaking Partner",
+    "AI IELTS Speaking Trainer",
     "Practice IELTS Speaking with an AI examiner and improve fluency, pronunciation, vocabulary, and confidence.",
     "/ielts-speaking-partner"
 );
@@ -17,7 +18,9 @@ export const metadata = pageMetadata(
 export default async function UsersPage() {
 
     const session = await getUserSession();
-    const secondsRemaining = session?.role === "user" && session.userId ? await voiceAgentsDbActions.getPracticeSeconds(session.userId) : null;
+    if (session?.role !== "user" || !session.userId) redirect("/login/user");
+
+    const secondsRemaining = await voiceAgentsDbActions.getPracticeSeconds(session.userId);
 
     return (
         <ContentLayout title="IELTS GO GLOBAL">
@@ -40,7 +43,7 @@ export default async function UsersPage() {
                 <div className="container px-4 md:px-6 py-12 relative">
                     <div className="text-center max-w-3xl mx-auto mb-12" >
                         <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">
-                            AI IELTS Speaking Partner
+                            AI IELTS Speaking Trainer
                         </h1>
                         <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
                             Practice real IELTS Speaking tests with an AI examiner.

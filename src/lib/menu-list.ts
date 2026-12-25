@@ -11,6 +11,7 @@ import {
   CalendarDays,
   Keyboard,
   NotebookPen,
+  Mic,
   Home
 } from "lucide-react";
 
@@ -66,6 +67,12 @@ export function getMenuList(pathname: string): Group[] {
           href: "/practice-sets",
           label: "Sectional Practice",
           icon: PenLine,
+          important: true,
+        },
+        {
+          href: "/ielts-speaking-partner",
+          label: "IELTS Speaking Trainer",
+          icon: Mic,
           important: true,
         },
         {

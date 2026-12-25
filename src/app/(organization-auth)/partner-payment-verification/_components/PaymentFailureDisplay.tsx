@@ -131,7 +131,9 @@ export default function PaymentFailureDisplay({ orderId, amount, redirectURL }: 
                         <Link href={redirectURL}>
                             <Button variant="ghost" className="w-full group text-gray-600 hover:text-gray-800">
                                 <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
-                                Go To {redirectURL === "/admin-dashboard" ? "Admin Dashboard" : "Practice"}
+                                {redirectURL === "/ielts-speaking-partner"
+                                    ? "Back to Speaking Partner"
+                                    : `Go To ${redirectURL === "/admin-dashboard" ? "Admin Dashboard" : "Practice"}`}
                             </Button>
                         </Link>
                     </div>

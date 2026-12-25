@@ -87,7 +87,7 @@ const B2C_VOICE_AGENTS_PLANS = {
     "b2c-voice-agents-practice": { id: "b2c-voice-agents-practice", title: "Speaking Practice", priceInr: 299, secondsPurchased: 3600, isActive: true, },
     "b2c-voice-agents-plus": { id: "b2c-voice-agents-plus", title: "Speaking Plus Pack", priceInr: 499, secondsPurchased: 7200, isActive: true, },
     "b2c-voice-agents-intensive": { id: "b2c-voice-agents-intensive", title: "Speaking Intensive", priceInr: 899, secondsPurchased: 14400, isActive: true, },
-    "b2c-voice-agents-test": { id: "b2c-voice-agents-test", title: "Speaking Test Pack", priceInr: 1, secondsPurchased: 60, isActive: true, },
+    "b2c-voice-agents-test": { id: "b2c-voice-agents-test", title: "Speaking Test Pack", priceInr: 1, secondsPurchased: 60, isActive: false, },
 } as const;
 
 export type B2CVoiceAgentsPlanId = keyof typeof B2C_VOICE_AGENTS_PLANS;

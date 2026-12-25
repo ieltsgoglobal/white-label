@@ -138,6 +138,12 @@ function PaymentSuccessDisplayDetails({ orderId, amount, redirectURL, showConten
                         </Button>
                     )}
 
+                    {redirectURL === "/ielts-speaking-partner" && (
+                        <Button asChild variant="ghost" className="w-full">
+                            <Link href={redirectURL}>Back to Speaking Partner</Link>
+                        </Button>
+                    )}
+
                     {redirectURL === "/admin-dashboard" && (
                         <Link href={redirectURL}>
                             <Button variant="ghost" className="w-full group">
