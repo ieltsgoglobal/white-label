@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { Check } from "lucide-react";
 import Link from "@/components/demo/link";
 import PlaceholderContent from "@/components/demo/placeholder-content";
 import { ContentLayout } from "@/components/admin-panel/content-layout";
@@ -51,9 +52,12 @@ export default async function UsersPage({ searchParams }: { searchParams: { show
                             <span className="text-primary text-2xl font-semibold tracking-[-0.04em]">
                                 {"  "} Personal AI Trainer. {"  "}
                             </span>
-                            Get instant feedback, improve your
-                            grammar and sentence structure, expand your vocabulary, and speak English with greater fluency and confidence.
+                            <div className="hidden sm:block">
+                                Get instant feedback, improve your
+                                grammar and sentence structure, expand your vocabulary, and speak English with greater fluency and confidence.
+                            </div>
                         </p>
+                        <SpeakingPracticeHighlights />
                     </div>
 
                     <VoiceAgentsLandingPageIntroVideo />
@@ -62,5 +66,20 @@ export default async function UsersPage({ searchParams }: { searchParams: { show
                 </div>
             </PlaceholderContent>
         </ContentLayout>
+    );
+}
+
+function SpeakingPracticeHighlights() {
+    return (
+        <ul className="text-lg md:text-xl mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+            {["Speak.", "Get Corrected.", "Improve.", "Score Higher."].map((label) => (
+                <li key={label} className="flex items-center gap-1">
+                    <Check aria-hidden="true" className="size-3 text-primary" />
+                    <span className="font-semibold tracking-[-0.04em]">
+                        {label}
+                    </span>
+                </li>
+            ))}
+        </ul>
     );
 }
