@@ -7,6 +7,7 @@ import { pageMetadata } from "@/lib/utils/seo";
 import { getUserSession } from "@/lib/auth/session/check-auth";
 import { voiceAgentsDbActions } from "../_actions/voice-agents-db-actions";
 import VoiceAgentsChooser from "./_components/voice-agents-chooser";
+import VoiceAgentsLandingPageIntroVideo from "./_components/voice-agents-landing-page-intro-video";
 
 export const metadata = pageMetadata(
     "AI IELTS Speaking Trainer",
@@ -43,28 +44,19 @@ export default async function UsersPage({ searchParams }: { searchParams: { show
                 <div className="container px-4 md:px-6 py-12 relative">
                     <div className="text-center max-w-3xl mx-auto mb-12" >
                         <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">
-                            AI IELTS Speaking Trainer
+                            Master IELTS Speaking
                         </h1>
                         <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-                            Practice real IELTS Speaking tests with an AI examiner.
-                            Improve fluency, pronunciation, vocabulary, and confidence through realistic conversations.
+                            Practice real IELTS Speaking questions with your
+                            <span className="text-primary text-2xl font-semibold tracking-[-0.04em]">
+                                {"  "} Personal AI Trainer. {"  "}
+                            </span>
+                            Get instant feedback, improve your
+                            grammar and sentence structure, expand your vocabulary, and speak English with greater fluency and confidence.
                         </p>
                     </div>
 
-                    <figure className="mx-auto mb-12 max-w-3xl">
-                        <figcaption className="mb-3 text-center text-sm font-medium text-muted-foreground">
-                            Meet Emma · IELTS Speaking Demo
-                        </figcaption>
-                        <video
-                            className="block max-h-[85vh] w-full rounded-2xl border border-border bg-black"
-                            src="/avatars/iki-introduction-video.mp4"
-                            poster="/avatars/iki-introduction-poster.png"
-                            controls
-                            playsInline
-                            preload="none"
-                            aria-label="Emma introduces IELTS Speaking practice"
-                        />
-                    </figure>
+                    <VoiceAgentsLandingPageIntroVideo />
 
                     <VoiceAgentsChooser secondsRemaining={secondsRemaining} showPricingPopup={searchParams.showPricingPopup === "true"} />
                 </div>
