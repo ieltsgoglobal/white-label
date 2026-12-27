@@ -15,7 +15,7 @@ export const metadata = pageMetadata(
 );
 
 
-export default async function UsersPage() {
+export default async function UsersPage({ searchParams }: { searchParams: { showPricingPopup?: string | string[] }; }) {
 
     const session = await getUserSession();
     if (session?.role !== "user" || !session.userId) redirect("/login/user");
@@ -66,7 +66,7 @@ export default async function UsersPage() {
                         />
                     </figure>
 
-                    <VoiceAgentsChooser secondsRemaining={secondsRemaining} />
+                    <VoiceAgentsChooser secondsRemaining={secondsRemaining} showPricingPopup={searchParams.showPricingPopup === "true"} />
                 </div>
             </PlaceholderContent>
         </ContentLayout>

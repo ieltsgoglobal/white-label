@@ -29,8 +29,8 @@ export default function Page() {
     }, []);
 
     useEffect(() => {
-        const onDisconnected = () => window.location.replace('/ielts-speaking-partner');
-        session.room.on(RoomEvent.Disconnected, onDisconnected);
+        const onDisconnected = () => { window.setTimeout(() => { window.location.replace('/ielts-speaking-partner?showPricingPopup=true'); }, 3000); }; // hack: make-user-stall so livkeit-webhooks updates-db
+        session.room.once(RoomEvent.Disconnected, onDisconnected);
         session.start().catch(() => window.location.href = '/agent/unavailable');
         return () => {
             session.room.off(RoomEvent.Disconnected, onDisconnected);

@@ -24,12 +24,13 @@ const agents = [
 
 type VoiceAgentsChooserProps = {
     secondsRemaining: number | null;
+    showPricingPopup: boolean;
 };
 
-export default function VoiceAgentsChooser({ secondsRemaining }: VoiceAgentsChooserProps) {
+export default function VoiceAgentsChooser({ secondsRemaining, showPricingPopup }: VoiceAgentsChooserProps) {
 
-    const [billingOpen, setBillingOpen] = useState(false);
     const needsMinutes = secondsRemaining !== null && secondsRemaining < 10;
+    const [billingOpen, setBillingOpen] = useState(showPricingPopup && needsMinutes);
 
     return (
         <div className="grid justify-items-center gap-6 sm:grid-cols-2 lg:grid-cols-3">
