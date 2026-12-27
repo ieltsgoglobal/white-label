@@ -39,7 +39,7 @@ export function GoogleOAuth() {
 
             if (!response.ok) { throw new Error(result.error || "Google login failed") }
 
-            window.location.href = document.referrer?.startsWith(window.location.origin) ? document.referrer : "/practice-sets"
+            window.location.href = resolveRedirectUrl()
         } catch (error) {
             setIsRedirecting(false)
             setError(error instanceof Error ? error.message : "Google login failed")
@@ -76,4 +76,12 @@ export function GoogleOAuth() {
             {error && <div className="text-sm text-red-500">{error}</div>}
         </div>
     )
+}
+
+function resolveRedirectUrl() {
+    const redirectUrl = new URLSearchParams(window.location.search).get("redirectUrl")
+    const { origin } = window.location
+    const returnTo = redirectUrl?.startsWith("/") && URL.canParse(redirectUrl, origin) ? new URL(redirectUrl, origin) : null
+    const fallback = document.referrer.startsWith(`${origin}/`) ? document.referrer : "/practice-sets"
+    return returnTo?.origin === origin ? returnTo.href : fallback
 }

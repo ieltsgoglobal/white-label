@@ -20,7 +20,7 @@ export const metadata = pageMetadata(
 export default async function UsersPage({ searchParams }: { searchParams: { showPricingPopup?: string | string[] }; }) {
 
     const session = await getUserSession();
-    if (session?.role !== "user" || !session.userId) redirect("/login/user");
+    if (session?.role !== "user" || !session.userId) redirect("/login/user?redirectUrl=/ielts-speaking-partner");
 
     const secondsRemaining = await voiceAgentsDbActions.getPracticeSeconds(session.userId);
 
