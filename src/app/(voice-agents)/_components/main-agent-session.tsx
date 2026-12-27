@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import {
     VideoTrack,
     useAgent,
@@ -60,17 +61,7 @@ export function ClientAgentSession({ onEndSession }: AgentSessionProps) {
                     ) : null}
                 </div>
 
-                <div className="fixed inset-x-0 bottom-28 px-4">
-                    <div className="mx-auto max-w-4xl text-center">
-                        <p className="mb-2 text-xs uppercase tracking-[0.25em] text-muted-foreground">
-                            {speaker}
-                        </p>
-
-                        <p className="text-xl sm:text-2xl font-medium leading-relaxed">
-                            {transcript || 'Listening...'}
-                        </p>
-                    </div>
-                </div>
+                <RollingTranscript speaker={speaker} transcript={transcript} />
 
                 <div className="z-[22] pointer-events-none fixed inset-x-0 bottom-0 px-4 pb-5 sm:px-6 lg:px-8">
                     <div className="pointer-events-auto mx-auto max-w-6xl">
@@ -94,5 +85,30 @@ export function ClientAgentSession({ onEndSession }: AgentSessionProps) {
                 </div>
             </section>
         </main>
+    );
+}
+
+function RollingTranscript({ speaker, transcript }: { speaker: string; transcript?: string }) {
+    const transcriptRef = useRef<HTMLParagraphElement>(null);
+
+    useEffect(() => {
+        const caption = transcriptRef.current;
+        if (caption) caption.scrollTop = caption.scrollHeight;
+    }, [transcript, speaker]);
+
+    return (
+        <div className="fixed inset-x-0 bottom-28 px-4">
+            <div className="mx-auto max-w-4xl text-center">
+                <p className="mb-2 text-xs uppercase tracking-[0.25em] text-muted-foreground">
+                    {speaker}
+                </p>
+                <p
+                    ref={transcriptRef}
+                    className="max-h-[2lh] overflow-hidden break-words text-sm font-medium leading-snug sm:text-base"
+                >
+                    {transcript || 'Listening...'}
+                </p>
+            </div>
+        </div>
     );
 }
