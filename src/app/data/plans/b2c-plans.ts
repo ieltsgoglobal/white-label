@@ -84,6 +84,7 @@ export function requireB2CCoachingPlan(id: unknown) {
 // VOICE AGENTS PLANS PACK
 
 const B2C_VOICE_AGENTS_PLANS = {
+    "b2c-voice-agents-starter": { id: "b2c-voice-agents-starter", title: "Speaking Starter", priceInr: 39, secondsPurchased: 600, isActive: true, },
     "b2c-voice-agents-practice": { id: "b2c-voice-agents-practice", title: "Speaking Practice", priceInr: 299, secondsPurchased: 3600, isActive: true, },
     "b2c-voice-agents-plus": { id: "b2c-voice-agents-plus", title: "Speaking Plus Pack", priceInr: 499, secondsPurchased: 7200, isActive: true, },
     "b2c-voice-agents-intensive": { id: "b2c-voice-agents-intensive", title: "Speaking Intensive", priceInr: 899, secondsPurchased: 14400, isActive: true, },
@@ -109,6 +110,7 @@ export const DODO_VOICE_AGENTS_PRODUCT_IDS: Record<"test" | "live", Partial<Reco
         "b2c-voice-agents-test": "pdt_0NjAz1VjCaE65NKgzrSI2",
     },
     live: {
+        "b2c-voice-agents-starter": "pdt_0Nv48hi9bnMxN6kZrN6WN",
         "b2c-voice-agents-practice": "pdt_0NurrjNRp9EfgsQNYDVcb",
         "b2c-voice-agents-plus": "pdt_0Nurrmxj8QZ56CUB8k2J5",
         "b2c-voice-agents-intensive": "pdt_0NurrsbR8h0bsGiJ0ObxE",

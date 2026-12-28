@@ -63,10 +63,12 @@ export default function VoiceAgentsBillingPopup({ open, defaultOpen, onOpenChang
                 </DialogTrigger>
             )}
 
-            <DialogContent className="max-h-[90dvh] max-w-5xl gap-6 overflow-y-auto rounded-3xl border-none bg-transparent p-4 shadow-2xl backdrop-blur-xl backdrop-saturate-150 dark:bg-zinc-950/50 sm:p-6">
-                <div className="mx-auto flex gap-5 flex-col sm:flex-row">
+            <DialogContent className="flex max-h-[90dvh] w-[calc(100%-2rem)] max-w-2xl flex-col gap-6 overflow-y-auto rounded-3xl border-none bg-transparent p-4 shadow-2xl backdrop-blur-xl backdrop-saturate-150 dark:bg-zinc-950/50 sm:p-6">
+                <div className="flex shrink-0 flex-wrap justify-center gap-4">
                     {allPlans.map((plan) => (
-                        <PricingCard key={plan.id} plan={plan} disabled={pending} onPay={startCheckout} />
+                        <div key={plan.id} className="flex min-w-0 max-w-[300px] basis-full justify-center sm:basis-[calc(50%-0.5rem)]">
+                            <PricingCard plan={plan} disabled={pending} onPay={startCheckout} />
+                        </div>
                     ))}
                 </div>
                 {pending && <p role="status" className="mx-auto text-sm">Opening checkout…</p>}
