@@ -1,5 +1,6 @@
 'use client';
 
+import { useB2CDisplayPrice } from "@/app/data/plans/b2c-display-price-choose-currency";
 import Image from 'next/image';
 import { useState } from 'react';
 
@@ -79,7 +80,8 @@ export default function VoiceAgentsBillingPopup({ open, defaultOpen, onOpenChang
 }
 
 function PricingCard({ plan, disabled, onPay }: { plan: ReturnType<typeof getB2CVoiceAgentsPlans>[number]; disabled: boolean; onPay: (planId: string, provider: 'phonepe' | 'dodo') => void; }) {
-    const { title, priceInr, secondsPurchased } = plan;
+    const { title, secondsPurchased } = plan;
+    const price = useB2CDisplayPrice(plan);
 
     return (
         <div className="bg-background flex flex-col rounded-3xl dark:border border-border shadow-[0_20px_50px_rgba(236,90,153,0.2)] max-w-[300px]">
@@ -96,7 +98,7 @@ function PricingCard({ plan, disabled, onPay }: { plan: ReturnType<typeof getB2C
                     <div className="mt-6">
                         <p>
                             <span className="text-5xl font-light tracking-tight ">
-                                ₹{priceInr}
+                                {price}
                             </span>
                             <span className="text-base font-medium"> one-time </span>
                         </p>

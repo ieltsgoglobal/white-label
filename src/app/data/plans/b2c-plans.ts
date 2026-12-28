@@ -6,6 +6,7 @@ export interface B2CPlan {
     label: string;
     durationDays: number;
     priceInr: number;
+    priceUsd: number;
     type: "B2C_V1_FIXED";
     isActive: boolean;
 }
@@ -13,12 +14,12 @@ export interface B2CPlan {
 // special = new offer for marketing page
 
 const B2C_PLANS: Record<B2CPlanId, B2CPlan> = {
-    "b2c-7d": { id: "b2c-7d", title: "7-Day Access", label: "1-Week Validity", durationDays: 7, priceInr: 79, type: "B2C_V1_FIXED", isActive: true },
-    "b2c-14d": { id: "b2c-14d", title: "14-Day Access", label: "2-Week Validity", durationDays: 14, priceInr: 149, type: "B2C_V1_FIXED", isActive: true },
-    "b2c-21d": { id: "b2c-21d", title: "21-Day Access", label: "3-Week Validity", durationDays: 21, priceInr: 149, type: "B2C_V1_FIXED", isActive: false }, // depricated
-    "b2c-30d": { id: "b2c-30d", title: "30-Day Access", label: "4-Week Validity", durationDays: 30, priceInr: 249, type: "B2C_V1_FIXED", isActive: true },
-    "b2c-180d": { id: "b2c-180d", title: "6-Month Access", label: "6-Month Validity", durationDays: 180, priceInr: 949, type: "B2C_V1_FIXED", isActive: true },
-    "b2c-test-7d": { id: "b2c-test-7d", title: "7-Day Test", label: "1-Week Validity", durationDays: 7, priceInr: 1, type: "B2C_V1_FIXED", isActive: process.env.NODE_ENV !== "production" },
+    "b2c-7d": { id: "b2c-7d", title: "7-Day Access", label: "1-Week Validity", durationDays: 7, priceInr: 79, priceUsd: 0.85, type: "B2C_V1_FIXED", isActive: true },
+    "b2c-14d": { id: "b2c-14d", title: "14-Day Access", label: "2-Week Validity", durationDays: 14, priceInr: 149, priceUsd: 1.61, type: "B2C_V1_FIXED", isActive: true },
+    "b2c-21d": { id: "b2c-21d", title: "21-Day Access", label: "3-Week Validity", durationDays: 21, priceInr: 149, priceUsd: 1.61, type: "B2C_V1_FIXED", isActive: false }, // depricated
+    "b2c-30d": { id: "b2c-30d", title: "30-Day Access", label: "4-Week Validity", durationDays: 30, priceInr: 249, priceUsd: 2.69, type: "B2C_V1_FIXED", isActive: true },
+    "b2c-180d": { id: "b2c-180d", title: "6-Month Access", label: "6-Month Validity", durationDays: 180, priceInr: 949, priceUsd: 10.24, type: "B2C_V1_FIXED", isActive: true },
+    "b2c-test-7d": { id: "b2c-test-7d", title: "7-Day Test", label: "1-Week Validity", durationDays: 7, priceInr: 1, priceUsd: 0.01, type: "B2C_V1_FIXED", isActive: process.env.NODE_ENV !== "production" },
 };
 
 export function getActiveB2CPlans(): B2CPlan[] {
@@ -64,13 +65,14 @@ interface B2CCoachingPlan {
     id: string;
     title: string;
     priceInr: number;
+    priceUsd: number;
     type: "B2C_V1_COACHING";
     isActive: boolean;
 }
 
 const B2C_COACHING_PLANS = {
-    "b2c-coaching-demo": { id: "b2c-coaching-demo", title: "IELTS Demo Class", priceInr: 150, type: "B2C_V1_COACHING", isActive: true, },
-    "b2c-coaching-demo-test": { id: "b2c-coaching-demo-test", title: "IELTS Demo Class Test", priceInr: 1, type: "B2C_V1_COACHING", isActive: true, },
+    "b2c-coaching-demo": { id: "b2c-coaching-demo", title: "IELTS Demo Class", priceInr: 150, priceUsd: 1.62, type: "B2C_V1_COACHING", isActive: true, },
+    "b2c-coaching-demo-test": { id: "b2c-coaching-demo-test", title: "IELTS Demo Class Test", priceInr: 1, priceUsd: 0.01, type: "B2C_V1_COACHING", isActive: true, },
 } as const satisfies Record<string, B2CCoachingPlan>;
 
 export type B2CCoachingPlanId = keyof typeof B2C_COACHING_PLANS;
@@ -84,11 +86,11 @@ export function requireB2CCoachingPlan(id: unknown) {
 // VOICE AGENTS PLANS PACK
 
 const B2C_VOICE_AGENTS_PLANS = {
-    "b2c-voice-agents-starter": { id: "b2c-voice-agents-starter", title: "Speaking Starter", priceInr: 39, secondsPurchased: 600, isActive: true, },
-    "b2c-voice-agents-practice": { id: "b2c-voice-agents-practice", title: "Speaking Practice", priceInr: 299, secondsPurchased: 3600, isActive: true, },
-    "b2c-voice-agents-plus": { id: "b2c-voice-agents-plus", title: "Speaking Plus Pack", priceInr: 499, secondsPurchased: 7200, isActive: true, },
-    "b2c-voice-agents-intensive": { id: "b2c-voice-agents-intensive", title: "Speaking Intensive", priceInr: 899, secondsPurchased: 14400, isActive: true, },
-    "b2c-voice-agents-test": { id: "b2c-voice-agents-test", title: "Speaking Test Pack", priceInr: 1, secondsPurchased: 60, isActive: false, },
+    "b2c-voice-agents-starter": { id: "b2c-voice-agents-starter", title: "Speaking Starter", priceInr: 39, priceUsd: 0.42, secondsPurchased: 600, isActive: true, },
+    "b2c-voice-agents-practice": { id: "b2c-voice-agents-practice", title: "Speaking Practice", priceInr: 299, priceUsd: 3.23, secondsPurchased: 3600, isActive: true, },
+    "b2c-voice-agents-plus": { id: "b2c-voice-agents-plus", title: "Speaking Plus Pack", priceInr: 499, priceUsd: 5.38, secondsPurchased: 7200, isActive: true, },
+    "b2c-voice-agents-intensive": { id: "b2c-voice-agents-intensive", title: "Speaking Intensive", priceInr: 899, priceUsd: 9.70, secondsPurchased: 14400, isActive: true, },
+    "b2c-voice-agents-test": { id: "b2c-voice-agents-test", title: "Speaking Test Pack", priceInr: 1, priceUsd: 0.01, secondsPurchased: 60, isActive: false, },
 } as const;
 
 export type B2CVoiceAgentsPlanId = keyof typeof B2C_VOICE_AGENTS_PLANS;

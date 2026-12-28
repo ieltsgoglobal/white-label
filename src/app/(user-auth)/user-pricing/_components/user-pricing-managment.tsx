@@ -1,5 +1,6 @@
 "use client"
 
+import { useB2CDisplayPrice } from "@/app/data/plans/b2c-display-price-choose-currency";
 import { B2CPlanId, getActiveB2CPlans, requireB2CPlan } from "@/app/data/plans/b2c-plans";
 import { getSessionUser } from "@/lib/auth/session/get-user";
 
@@ -22,7 +23,7 @@ function PricingCardFixed({ planId }: { planId: B2CPlanId }) {
 
     const title = plan.title
     const label = plan.label
-    const price = plan.priceInr
+    const price = useB2CDisplayPrice(plan);
 
     return (
         <div className="flex flex-col rounded-3xl dark:border border-border shadow-[0_20px_50px_rgba(8,_112,_184,_0.2)]">
@@ -39,7 +40,7 @@ function PricingCardFixed({ planId }: { planId: B2CPlanId }) {
                     <div className="mt-6">
                         <p>
                             <span className="text-5xl font-light tracking-tight ">
-                                ₹{price}
+                                {price}
                             </span>
                             <span className="text-base font-medium"> /user </span>
                         </p>
