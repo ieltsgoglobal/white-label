@@ -1,3 +1,4 @@
+import { isRedirectError } from "next/dist/client/components/redirect";
 import NotFound from "@/app/not-found";
 import SpeakingUI from "./SpeakingUI";
 import { buidSpeakingTest } from "../_utils/buildSpeakingTest";
@@ -23,6 +24,7 @@ export default async function SpeakingContent({ searchParams }: { searchParams: 
         return <SpeakingUI key={history_attempt_data?.id ?? testPath} speakingData={speakingQuestionWithAudioUrl ?? []} testPath={testPath} history_attempt_data={history_attempt_data} />
 
     } catch (err) {
+        if (isRedirectError(err)) throw err;
         console.error(err);
         return <NotFound />;
     }
